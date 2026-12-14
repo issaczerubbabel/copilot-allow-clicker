@@ -1,4 +1,4 @@
-name: build
+name: test
 
 on:
   push:
@@ -7,27 +7,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  test:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 8.0.x
+      - name: Rule tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\ps\Test-Rules.ps1
 
-      - name: Test rules
-        run: dotnet test tests/CopilotAllowClicker.Tests/CopilotAllowClicker.Tests.csproj -c Release
+      - name: Rule tests (PowerShell 7)
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/ps/Test-Rules.ps1
 
-      - name: Publish single-file exe
-        run: >
-          dotnet publish src/CopilotAllowClicker/CopilotAllowClicker.csproj -c Release -r win-x64
-          --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-          -o publish
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CopilotAllowClicker-win-x64
-          path: |
-            publish/CopilotAllowClicker.exe
-            publish/config.example.json
+      - name: Smoke test (loads UI Automation, tray icon, one scan)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\CopilotAllowClicker.ps1 -SmokeTest

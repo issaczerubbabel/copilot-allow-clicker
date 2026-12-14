@@ -1,5 +1,5 @@
-// Copilot Allow Clicker settings. Copied to config.json next to the .exe on first run.
-// Edit config.json, then use "Reload config" in the tray menu. Comments are allowed.
+// Copilot Allow Clicker settings. Copy this file to config.json next to CopilotAllowClicker.ps1,
+// edit it, and restart the script. Only whole-line // comments are allowed.
 {
   // "AutoClick" = alert, wait ClickDelaySeconds, then press the button.
   // "AlertOnly" = never press anything, just tell me.
@@ -42,11 +42,5 @@
   "ShowNotification": true,
 
   // For prompts it won't press, alert again every N seconds while still open (0 = once).
-  "RemindEverySeconds": 30,
-
-  // If the button can't be pressed through accessibility, move the real mouse and click.
-  // Off by default because it moves your cursor and needs VS Code in front.
-  "AllowMouseClickFallback": false,
-
-  "PauseHotkey": "Ctrl+Alt+P"
+  "RemindEverySeconds": 30
 }
