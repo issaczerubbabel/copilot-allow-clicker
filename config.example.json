@@ -1,0 +1,52 @@
+// Copilot Allow Clicker settings. Copied to config.json next to the .exe on first run.
+// Edit config.json, then use "Reload config" in the tray menu. Comments are allowed.
+{
+  // "AutoClick" = alert, wait ClickDelaySeconds, then press the button.
+  // "AlertOnly" = never press anything, just tell me.
+  "Mode": "AutoClick",
+
+  // VS Code process names (without .exe).
+  "ProcessNames": [ "Code", "Code - Insiders" ],
+
+  // Exact button names (case-insensitive) that mean "approve this one call".
+  "ClickLabels": [ "Allow Once", "Allow", "Continue" ],
+
+  // Never pressed, even if also listed above. These approve more than one call.
+  "NeverClickLabels": [ "Always Allow", "In this Session", "Allow in this Session", "Allow Outside Sandbox", "Allow all", "Always Allow Fetching" ],
+
+  // The button must be inside something whose accessible name contains one of these,
+  // so only the Chat panel is touched. Use [] to switch the check off (see README, "Tuning").
+  "RequireAncestorNameContains": [ "Chat" ],
+
+  // How far above the button to read the prompt's text for the deny check.
+  "ContextLevelsUp": 3,
+
+  // Case-insensitive regexes. If the prompt text matches one, the app only alerts.
+  "DenyPatterns": [
+    "\\brm\\b", "\\brmdir\\b", "\\bdel\\b", "\\berase\\b", "Remove-Item", "\\brd\\b",
+    "\\bformat\\b", "\\bdiskpart\\b", "\\bmkfs\\b",
+    "git\\s+push", "--force", "git\\s+reset\\s+--hard", "git\\s+clean", "git\\s+checkout\\s+--\\s",
+    "drop\\s+(table|database)", "truncate\\s+table", "\\bdelete\\s+from\\b",
+    "\\bshutdown\\b", "Stop-Computer", "Restart-Computer",
+    "\\bcurl\\b", "\\bwget\\b", "Invoke-WebRequest", "Invoke-RestMethod", "\\biwr\\b", "\\birm\\b",
+    "npm\\s+publish", "dotnet\\s+nuget\\s+push",
+    "\\bkill\\b", "Stop-Process", "taskkill",
+    "\\breg\\s+(add|delete)\\b", "Set-ExecutionPolicy", "\\bsudo\\b", "\\bchmod\\b", "\\bchown\\b",
+    "Invoke-Expression", "\\biex\\b"
+  ],
+
+  // Seconds between the alert and the click. Gives you time to look or hit the pause hotkey.
+  "ClickDelaySeconds": 4,
+  "PollIntervalMs": 1000,
+  "PlaySound": true,
+  "ShowNotification": true,
+
+  // For prompts it won't press, alert again every N seconds while still open (0 = once).
+  "RemindEverySeconds": 30,
+
+  // If the button can't be pressed through accessibility, move the real mouse and click.
+  // Off by default because it moves your cursor and needs VS Code in front.
+  "AllowMouseClickFallback": false,
+
+  "PauseHotkey": "Ctrl+Alt+P"
+}
