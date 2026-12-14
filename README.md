@@ -1,4 +1,6 @@
-# Copilot Allow Clicker
+# Nodwell
+
+_A quiet nod for Copilot: alerts you when it is waiting, and approves routine steps for you._
 
 A PowerShell script that watches VS Code for GitHub Copilot's tool permission prompts.
 When one appears it **alerts you** (sound + Windows notification) and, in auto-click mode,
@@ -8,21 +10,21 @@ It's a plain `.ps1` script: **no .exe, nothing to install, nothing compiled.** I
 (the accessibility API built into Windows) through Windows PowerShell, which every Windows 10/11 PC has.
 It doesn't inject anything into VS Code, read your files, or use the network.
 
-> **Read "Risks" before you run it.** An auto-clicker approves things you haven't read.
+> **Read "Risks" before you run it.** Auto-approving means approving things you haven't read.
 
 ## Run it
 
-1. Download the repo (**Code > Download ZIP**, or `git clone`) and unzip it, for example to `C:\Tools\copilot-allow-clicker`.
+1. Download the repo (**Code > Download ZIP**, or `git clone`) and unzip it, for example to `C:\Tools\nodwell`.
 2. Open PowerShell in that folder and start it in **alert-only mode** first:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\CopilotAllowClicker.ps1 -AlertOnly
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Nodwell.ps1 -AlertOnly
    ```
 
 3. Once the scan below shows it can see Copilot's buttons, run it with auto-click:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\CopilotAllowClicker.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Nodwell.ps1
    ```
 
 `-ExecutionPolicy Bypass` applies only to that one PowerShell process; it doesn't change your system's policy.
@@ -43,8 +45,8 @@ While it runs:
 
 - **In the PowerShell window:** `P` pause/resume, `A` switch auto-click / alert-only, `S` scan, `Q` quit.
 - **Tray icon (shield):** right-click for the same menu plus **Open log**; double-click to pause/resume.
-- Keep the PowerShell window open (you can minimise it). Closing it stops the clicker.
-- Log: `%LOCALAPPDATA%\CopilotAllowClicker\log.txt`
+- Keep the PowerShell window open (you can minimise it). Closing it stops Nodwell.
+- Log: `%LOCALAPPDATA%\Nodwell\log.txt`
 
 ## What it does
 
@@ -138,7 +140,7 @@ See [Manage approvals and permissions](https://code.visualstudio.com/docs/agents
 ## Files
 
 ```
-CopilotAllowClicker.ps1      The whole app
+Nodwell.ps1      The whole app
 config.example.json          All settings with comments (copy to config.json)
 vscode/alert-settings.jsonc  VS Code's built-in alert settings
 tests/ps/Test-Rules.ps1      Rule tests: powershell -ExecutionPolicy Bypass -File tests\ps\Test-Rules.ps1

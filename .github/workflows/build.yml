@@ -22,4 +22,4 @@ jobs:
 
       - name: Smoke test (loads UI Automation, tray icon, one scan)
         shell: powershell
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\CopilotAllowClicker.ps1 -SmokeTest
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\Nodwell.ps1 -SmokeTest

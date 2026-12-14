@@ -16,13 +16,13 @@
       Tray icon (shield)  right-click for the menu, double-click to pause/resume
       In this console     P = pause/resume, A = switch auto-click / alert-only, S = scan, Q = quit
 
-    Log: %LOCALAPPDATA%\CopilotAllowClicker\log.txt
+    Log: %LOCALAPPDATA%\Nodwell\log.txt
 
 .EXAMPLE
-    powershell -NoProfile -ExecutionPolicy Bypass -File .\CopilotAllowClicker.ps1 -AlertOnly
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\Nodwell.ps1 -AlertOnly
 
 .EXAMPLE
-    powershell -NoProfile -ExecutionPolicy Bypass -File .\CopilotAllowClicker.ps1 -DelaySeconds 6
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\Nodwell.ps1 -DelaySeconds 6
 #>
 [CmdletBinding()]
 param(
@@ -147,7 +147,7 @@ if ($NoRun) { return }
 # Logging
 # ----------------------------------------------------------------------------------------------
 
-$script:LogDir = Join-Path $env:LOCALAPPDATA 'CopilotAllowClicker'
+$script:LogDir = Join-Path $env:LOCALAPPDATA 'Nodwell'
 New-Item -ItemType Directory -Force -Path $script:LogDir | Out-Null
 $script:LogPath = Join-Path $script:LogDir 'log.txt'
 
@@ -290,7 +290,7 @@ function Get-StateText {
 
 function Update-Tray {
     if (-not $script:Tray) { return }
-    $s = 'Copilot Allow Clicker: ' + (Get-StateText)
+    $s = 'Nodwell: ' + (Get-StateText)
     $script:Tray.Text = $s
     $script:MenuStatus.Text = $s
     if ($script:IsPaused) { $script:MenuPause.Text = 'Resume' } else { $script:MenuPause.Text = 'Pause' }
@@ -505,10 +505,10 @@ try {
             $script:Settings.Mode, $script:IsPaused, $script:Settings.ClickDelaySeconds, (@($script:Settings.ClickLabels) -join ', ')) Cyan
     Write-Log "Log file: $($script:LogPath)" Cyan
     if ($script:Settings.Mode -eq 'AutoClick') {
-        Show-Alert 'Copilot Allow Clicker is running' "Clicks Copilot's Allow Once after $($script:Settings.ClickDelaySeconds)s. Press P in the console or use the tray to pause."
+        Show-Alert 'Nodwell is running' "Clicks Copilot's Allow Once after $($script:Settings.ClickDelaySeconds)s. Press P in the console or use the tray to pause."
     }
     else {
-        Show-Alert 'Copilot Allow Clicker is running' 'Alert only: it will tell you when Copilot is waiting.'
+        Show-Alert 'Nodwell is running' 'Alert only: it will tell you when Copilot is waiting.'
     }
 
     $lastPoll = [datetime]::MinValue

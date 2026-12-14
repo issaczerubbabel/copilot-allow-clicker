@@ -1,4 +1,4 @@
-// Copilot Allow Clicker settings. Copy this file to config.json next to CopilotAllowClicker.ps1,
+// Nodwell settings. Copy this file to config.json next to Nodwell.ps1,
 // edit it, and restart the script. Only whole-line // comments are allowed.
 {
   // "AutoClick" = alert, wait ClickDelaySeconds, then press the button.

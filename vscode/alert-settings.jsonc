@@ -1,6 +1,6 @@
 // Paste these into your VS Code user settings (Ctrl+Shift+P > "Preferences: Open User Settings (JSON)").
 // They make VS Code itself tell you when Copilot is waiting for permission,
-// with or without the Copilot Allow Clicker app running.
+// with or without the Nodwell app running.
 {
   // Play VS Code's "chat needs you" sound every time, not only when a screen reader is on.
   "accessibility.signals.chatUserActionRequired": { "sound": "on", "announcement": "auto" },

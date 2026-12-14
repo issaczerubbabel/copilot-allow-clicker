@@ -1,7 +1,7 @@
 # Checks the script's pure rules. Runs on Windows PowerShell 5.1 and PowerShell 7 (any OS).
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tests\ps\Test-Rules.ps1
 $ErrorActionPreference = 'Stop'
-$script = Join-Path $PSScriptRoot '..\..\CopilotAllowClicker.ps1'
+$script = Join-Path $PSScriptRoot '..\..\Nodwell.ps1'
 
 # Fail on any syntax error.
 $tokens = $null; $errors = $null
